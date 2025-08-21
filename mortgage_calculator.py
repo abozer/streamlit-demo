@@ -8,9 +8,18 @@ st.title("Mortgage Repayments Calculator")
 st.write("### Input Data")
 col1, col2 = st.columns(2)
 home_value = col1.number_input("Home Value", min_value=0, value=500000)
-deposit = col1.number_input("Deposit", min_value=0, value=100000)
+
 interest_rate = col2.number_input("Interest Rate (in %)", min_value=0.0, value=5.5)
+
+deposit = col1.number_input("Deposit", min_value=0, value=100000)
+
 loan_term = col2.number_input("Loan Term (in years)", min_value=1, value=30)
+
+#tries = col2.number_input("How many tries", min_value=1, max_value=5, value=3)
+
+#st.write("## Shitshow")
+#col = st.columns(1)
+#tries = number_input("How many tries", min_value=1, max_value=5, value=3)
 
 # Calculate the repayments.
 loan_amount = home_value - deposit
@@ -58,7 +67,10 @@ df = pd.DataFrame(
     columns=["Month", "Payment", "Principal", "Interest", "Remaining Balance", "Year"],
 )
 
+st.write(df)
+
 # Display the data-frame as a chart.
 st.write("### Payment Schedule")
 payments_df = df[["Year", "Remaining Balance"]].groupby("Year").min()
-st.line_chart(payments_df)
+#st.line_chart(payments_df)
+st.bar_chart(payments_df)

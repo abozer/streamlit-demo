@@ -10,6 +10,7 @@ if st.button("Click Me"):
     st.write(f"Your favorite movie is `{x}`")
 
 
+
 data = pd.read_csv("movies.csv")
 st.write(data)
 
@@ -17,3 +18,11 @@ st.write(data)
 chart_data = pd.DataFrame(np.random.randn(20, 3), columns=["a", "b", "c"])
 
 st.bar_chart(chart_data)
+st.line_chart(chart_data)
+st.dataframe(chart_data)
+
+dataframe = pd.DataFrame(
+    np.random.randn(10, 7),
+    columns=('col %d' % i for i in range(7)))
+
+st.dataframe(dataframe.style.highlight_max(axis=1))
